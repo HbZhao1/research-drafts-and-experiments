@@ -1,10 +1,10 @@
 # Tower lower bounds for tight cycles versus cliques
 
-For $s>k$, the tight $k$-uniform cycle $C_s^{(k)}$ has vertex set $\mathbb Z/s\mathbb Z$ and edges $\{i,i+1,\ldots,i+k-1\}$, with indices taken modulo $s$. Let $r_k(C_s^{(k)},n)$ be the least $N$ such that every $N$-vertex $k$-graph contains $C_s^{(k)}$ or an independent set of size $n$. Define $\operatorname{twr}_1(x)=x$ and $\operatorname{twr}_{j+1}(x)=2^{\operatorname{twr}_j(x)}$.
+For $s>k$, the tight $k$-uniform cycle $C_s^{(k)}$ has vertex set $\mathbb Z/s\mathbb Z$ and edges $\{i,i+1,\ldots,i+k-1\}$, with indices taken modulo $s$. Let $r_k(C_s^{(k)},n)$ be the least $N$ such that every $N$-vertex $k$-graph contains $C_s^{(k)}$ or an independent set of size $n$. Write $T_1(x)=x$ and $T_{j+1}(x)=2^{T_j(x)}$ for the tower functions.
 
 **Theorem.** For every $k\ge4$ there are constants $c_k>0$ and $n_0(k)$ such that, for every $s>k$ with $k\nmid s$ and every $n\ge n_0(k)$,
 
-$$r_k(C_s^{(k)},n)>\operatorname{twr}_{k-2}(c_k n).$$
+$$r_k(C_s^{(k)},n)>T_{k-2}(c_k n).$$
 
 This gives a tower height growing with $k$ in the range highlighted by [Mubayi and Suk, Problem 8.10](https://homepages.math.uic.edu/~mubayi/papers/HypRamSurvey_050618.pdf), including $s=k+2$. The construction uses ordered bipartitions of edges that are compatible on tight overlaps and adapts the two-input stepping-up method of [He, Nie, Wigderson and Yu](https://arxiv.org/abs/2507.05641).
 
@@ -20,7 +20,7 @@ When $k\nmid s$, put $q=k/\gcd(k,s)\ge2$. A $k$-graph with consistent cuts, no c
 
 ## 2. The forbidden-residue construction
 
-We prove the following stronger inductive statement. For any $q\ge2$, residue $z\pmod q$, rank $r\ge4$, and sufficiently large $m$, there is an ordered $r$-graph $G_r(z)$ on $\operatorname{twr}_{r-2}(m)$ vertices with consistent cuts avoiding $d(e)\equiv z\pmod q$, such that
+We prove the following stronger inductive statement. For any $q\ge2$, residue $z\pmod q$, rank $r\ge4$, and sufficiently large $m$, there is an ordered $r$-graph $G_r(z)$ on $T_{r-2}(m)$ vertices with consistent cuts avoiding $d(e)\equiv z\pmod q$, such that
 
 $$\alpha(G_4(z))\le C_4\sqrt m,\qquad \alpha(G_r(z))\le C_r m\quad(r\ge5).$$
 
@@ -38,7 +38,7 @@ for $t=\lceil C_4\sqrt m\rceil$ and a sufficiently large absolute constant $C_4$
 
 ### Step from rank $r-1$ to rank $r$
 
-Let $r\ge5$ and $M=\operatorname{twr}_{r-3}(m)$. The new ordered vertex set consists of the $2^M$ binary strings of length $M$. For $x<y$, let $\delta(x,y)$ be their highest differing bit position. If $x<y<w$, then $\delta(x,y)\ne\delta(y,w)$ and
+Let $r\ge5$ and $M=T_{r-3}(m)$. The new ordered vertex set consists of the $2^M$ binary strings of length $M$. For $x<y$, let $\delta(x,y)$ be their highest differing bit position. If $x<y<w$, then $\delta(x,y)\ne\delta(y,w)$ and
 
 $$\delta(x,w)=\max\{\delta(x,y),\delta(y,w)\}.$$
 
@@ -71,12 +71,12 @@ Because $S$ contains no additional edge, its tree avoids the shapes in the table
 
 At rank five, avoiding `(2,(2,1))` or its reflection gives at most $1+h(1+h)=O(A^2)$ leaves. Since the rank-four bound is $A=O(\sqrt m)$, the rank-five bound is $O(m)$. At rank six with the two shapes `(2,(3,1))` and `((1,3),2)`, discard single-leaf children along a path. When both sides of a split have at least two leaves, the left side avoids `(1,3)` and the right side avoids `(3,1)`; each has at most $1+2h$ leaves. The total is at most $h+2(1+2h)=O(A)$. Thus the bound stays $O_r(m)$ from rank five onward.
 
-Finally, set $r=k$, $q=k/\gcd(k,s)$, and $z=0$. The first section excludes $C_s^{(k)}$. Taking $m$ proportional to $n$ with a sufficiently small factor gives $\alpha(G_k(0))<n$ and at least $\operatorname{twr}_{k-2}(c_k n)$ vertices. This proves the theorem.
+Finally, set $r=k$, $q=k/\gcd(k,s)$, and $z=0$. The first section excludes $C_s^{(k)}$. Taking $m$ proportional to $n$ with a sufficiently small factor gives $\alpha(G_k(0))<n$ and at least $T_{k-2}(c_k n)$ vertices. This proves the theorem.
 
 For comparison, if $k\mid s$, then $C_s^{(k)}$ embeds in a complete $k$-partite $k$-graph with bounded part sizes. The classical multipartite extremal bound and a random $n$-set give a polynomial upper bound on $r_k(C_s^{(k)},n)$ for fixed $k,s$.
 
 ## Finite checks
 
-Run [verify.py](verify.py) as `python3 tight-cycles/verify.py` from the repository root, or `python3 verify.py` from this directory. Python 3.9 or newer and the standard library suffice; keep assertions enabled. The script enumerates ordered binary-tree shapes through rank 12 and checks the additional-shape face labels and monotone face inheritance. It also checks the forbidden cut residues for $2\le q\le2r+1$ and every $z\pmod q$. It ends with `All finite checks passed.`
+Run [verify.py](verify.py) as `python3 tight-cycles-versus-cliques/verify.py` from the repository root, or `python3 verify.py` from this directory. Python 3.9 or newer and the standard library suffice; keep assertions enabled. The script enumerates ordered binary-tree shapes through rank 12 and checks the additional-shape face labels and monotone face inheritance. It also checks the forbidden cut residues for $2\le q\le2r+1$ and every $z\pmod q$. It ends with `All finite checks passed.`
 
 The induction above handles arbitrary rank; the script checks the finite configurations and residue cases through rank 12.
